@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Andrea 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+    transition: background-image 1s ease-in-out;
+}
+
+.screen {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+}
+
+.box {
+    background: rgba(0,0,0,0.5);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+button {
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.correct {
+    background: #4CAF50;
+    color: white;
+}
+
+.wrong {
+    background: #f44336;
+    color: white;
+}
+
+.heart {
+    position: fixed;
+    color: red;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+</style>
+
+</head>
+<body>
+
+<audio id="music" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<!-- 🔐 LOGIN -->
+<div id="login" class="screen active">
+    <div class="box">
+        <h2>🔐 Acceso especial</h2>
+        <p>Solo alguien importante sabe la fecha 💖</p>
+        <input type="text" id="password" placeholder="01/03/2026">
+        <br><br>
+        <button onclick="checkPassword()">Entrar</button>
+    </div>
+</div>
+
+<!-- 🎶 BOTÓN -->
+<div id="musicScreen" class="screen">
+    <div class="box">
+        <h2>💖 Tengo algo para ti…</h2>
+        <button onclick="startMusic()">🎶 Empezar</button>
+    </div>
+</div>
+
+<!-- 💬 INTRO -->
+<div id="intro" class="screen">
+    <div class="box" id="introText"></div>
+</div>
+
+<!-- ❓ PREGUNTAS -->
+<div id="q1" class="screen">
+    <div class="box">
+        <h2>¿Sabes qué día es hoy? 👀</h2>
+        <button class="wrong" onclick="wrong()">No sé…</button>
+        <button class="correct" onclick="next('q2')">Hoy es 1 de abril 💖</button>
+    </div>
+</div>
+
+<div id="q2" class="screen">
+    <div class="box">
+        <h2>¿Recuerdas qué pasó este día? 💕</h2>
+        <button class="wrong" onclick="wrong()">No me acuerdo 😅</button>
+        <button class="correct" onclick="next('q3')">Nos hicimos novios 💖</button>
+    </div>
+</div>
+
+<div id="q3" class="screen">
+    <div class="box">
+        <h2>¿Quién te ama mucho? 😳</h2>
+        <button class="wrong" onclick="wrong()">Nadie 😅</button>
+        <button class="correct" onclick="next('q4')">Tú 💖</button>
+    </div>
+</div>
+
+<div id="q4" class="screen">
+    <div class="box">
+        <h2>¿Quién es tu bebito? 🥺</h2>
+        <button class="wrong" onclick="wrong()">Otro 😅</button>
+        <button class="correct" onclick="next('mensaje')">Yo 💕</button>
+    </div>
+</div>
+
+<!-- 💌 MENSAJE -->
+<div id="mensaje" class="screen">
+    <div class="box">
+        <h2>💖 Hoy cumplimos 1 mes 💖</h2>
+        <p>
+        Desde el día en que te pedí que fueras mi novia… todo cambió 💖<br><br>
+        Puede que sea poco tiempo, pero ha sido lo más hermoso que me ha pasado.<br><br>
+        Eres mi niña preciosa, mi bebita bella 🥺<br>
+        Yo soy tu bebito… solo tuyo 💕<br><br>
+        Quiero estar contigo todos los días y hacerte feliz.<br>
+        Ser el afortunado de llamarte algún día mi esposa 💖<br><br>
+        Te amo muchísimo… eres mi mundo entero 💕
+        </p>
+        <button onclick="next('regalo')">🎁 Ábreme</button>
+    </div>
+</div>
+
+<!-- 🎁 -->
+<div id="regalo" class="screen">
+    <div class="box">
+        <h2>💝 Para ti</h2>
+        <p>Gracias por este mes tan hermoso 💖<br>Te amo infinito mi amorcito</p>
+        <button onclick="next('final')">Final 💕</button>
+    </div>
+</div>
+
+<!-- 💕 FINAL -->
+<div id="final" class="screen">
+    <div class="box">
+        <h1>Andrea 💖</h1>
+        <h2>Te amo para siempre</h2>
+    </div>
+</div>
+
+<script>
+function checkPassword() {
+    let pass = document.getElementById("password").value;
+    if(pass === "01/03/2026"){
+        show("musicScreen");
+    } else {
+        alert("😳 Esa no es...");
+    }
+}
+
+function startMusic(){
+    document.getElementById("music").play();
+    show("intro");
+    startIntro();
+}
+
+function show(id){
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function next(id){
+    show(id);
+}
+
+function wrong(){
+    alert("😳 oye… intenta otra vez mi amor");
+}
+
+/* INTRO */
+function startIntro(){
+    let text = [
+        "Sabía que eras tú… 💖",
+        "Porque solo tú sabes esa fecha…",
+        "Porque eres lo más importante para mí…",
+        "Y tengo algo que decirte…"
+    ];
+
+    let i = 0;
+    let box = document.getElementById("introText");
+
+    function nextText(){
+        if(i < text.length){
+            box.innerHTML = "<h2>"+text[i]+"</h2>";
+            i++;
+            setTimeout(nextText, 2000);
+        } else {
+            show("q1");
+        }
+    }
+
+    nextText();
+}
+
+/* CORAZONES */
+setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),5000);
+}, 500);
+
+/* FONDO ROTATIVO */
+let images = ["foto1.jpg", "foto2.jpg"];
+let i = 0;
+
+function changeBackground(){
+    document.body.style.backgroundImage = `url(${images[i]})`;
+    i = (i + 1) % images.length;
+}
+
+setInterval(changeBackground, 4000);
+changeBackground();
+</script>
+
+</body>
+</html>
